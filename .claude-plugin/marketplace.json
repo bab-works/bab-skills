@@ -1,0 +1,16 @@
+{
+  "name": "bab-skills",
+  "owner": {
+    "name": "bab-works"
+  },
+  "metadata": {
+    "description": "bab-works의 Claude Code 스킬 묶음"
+  },
+  "plugins": [
+    {
+      "name": "bab",
+      "source": "./plugins/bab",
+      "description": "디자인 스킬 18개 + ponytail. 화면을 만들거나 다듬을 때, 그리고 코딩할 때 쓰는 스킬 묶음."
+    }
+  ]
+}
