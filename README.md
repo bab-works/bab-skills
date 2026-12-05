@@ -4,9 +4,15 @@ Claude Code에서 쓰는 스킬 묶음이에요. 플러그인 하나(`bab`)로 �
 
 ## 쓰는 법
 
-### 1. 내 컴퓨터의 Claude Code에 설치하기 (모든 프로젝트에 적용)
+### 1. claude.ai 계정에 추가하기 (추천: 클라우드 작업과 모든 프로젝트에 적용)
 
-Claude Code 입력창에 아래 두 줄을 차례로 입력하세요.
+1. [claude.ai/customize/plugins](https://claude.ai/customize/plugins)를 열어요.
+2. 마켓플레이스 추가에서 `bab-works/bab-skills`를 넣어요.
+3. 목록에 나온 `bab` 플러그인을 추가하고, 새 작업을 시작하면 바로 쓰여요.
+
+### 2. 내 컴퓨터의 Claude Code에 설치하기
+
+터미널이나 데스크톱 앱의 Claude Code 입력창에 아래 두 줄을 차례로 입력하세요. 이 컴퓨터에서 여는 모든 프로젝트에 적용돼요.
 
 ```
 /plugin marketplace add bab-works/bab-skills
@@ -14,23 +20,6 @@ Claude Code 입력창에 아래 두 줄을 차례로 입력하세요.
 ```
 
 설치하면 스킬 이름 앞에 `bab:`이 붙어요. 예: `bab:hallmark`, `bab:ponytail`.
-
-### 2. 프로젝트 저장소에 넣어 두기 (클라우드 작업에서도 자동으로)
-
-새 프로젝트 저장소에 `.claude/settings.json` 파일을 만들고 아래 내용을 넣으세요. 그 저장소를 여는 Claude Code(클라우드 포함)가 이 플러그인을 알아서 설치해요.
-
-```json
-{
-  "extraKnownMarketplaces": {
-    "bab-skills": {
-      "source": { "source": "github", "repo": "bab-works/bab-skills" }
-    }
-  },
-  "enabledPlugins": {
-    "bab@bab-skills": true
-  }
-}
-```
 
 ### 새 버전 받기
 
