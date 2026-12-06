@@ -1,6 +1,6 @@
 # bab-skills
 
-Claude Code에서 쓰는 스킬 묶음이에요. 플러그인 하나(`bab`)로 묶어 두어서, 한 번 설치하면 스킬 19개가 같이 들어와요.
+Claude Code에서 쓰는 스킬 묶음이에요. 플러그인 하나(`bab`)로 묶어 두어서, 한 번 설치하면 스킬 29개가 같이 들어와요.
 
 ## 쓰는 법
 
@@ -53,6 +53,8 @@ Claude Code에서 쓰는 스킬 묶음이에요. 플러그인 하나(`bab`)로 �
 | `charles-*` (8개) | [LemonFace0309/charles-skills](https://github.com/LemonFace0309/charles-skills/tree/6f9071b/skills/design) design 묶음 전체 (evals 폴더 뺌) | MIT |
 | `taste-skill` (스킬 이름 `design-taste-frontend`) | [leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill/tree/952435f/skills/taste-skill) | MIT |
 | `ponytail` | [dietrichgebert/ponytail](https://github.com/dietrichgebert/ponytail/tree/ebd8654) (계정에 올려 쓰던 SKILL.md 그대로) | MIT |
+| 보안 점검 9개 (`penetration-testing-with-strix`, `web-app-penetration-testing`, `api-security-testing`, `application-security-testing`, `owasp-top-10-testing`, `find-security-vulnerabilities-in-code`, `fix-security-vulnerabilities-with-strix`, `ci-security-scanning-with-strix`, `managed-pentesting-with-strix`) | [usestrix/strix](https://github.com/usestrix/strix/tree/8215c77/skills) skills 폴더 전체 | Apache-2.0 |
+| `find-skills` | [vercel-labs/skills](https://github.com/vercel-labs/skills/tree/71e158f/skills/find-skills) | MIT |
 
 LICENSE 파일이 원본 저장소 루트에만 있던 스킬은 그 파일을 폴더 안에 같이 복사했어요.
 
@@ -60,4 +62,6 @@ LICENSE 파일이 원본 저장소 루트에만 있던 스킬은 그 파일을 �
 
 - `charles-store-screenshots`의 이미지 생성(`shots.py art`, `cutout`)은 `OPENAI_API_KEY`, `FAL_KEY`가 있어야 돌아가요. 키는 이 저장소에 넣지 않아요.
 - `taste-skill`은 작업이 끝날 때 페이지를 검사하는 훅이 있어요. 이 스킬로 페이지를 만들 때만(`.taste-skill/build.json`이 있을 때) 검사하고, 아니면 그냥 넘어가요. Node가 있어야 해요.
+- Strix 보안 점검 스킬은 Strix CLI(도커 + 내 LLM 키)나 app.strix.ai 계정이 있어야 실제 점검이 돌아가요. 내가 가진 앱·서버에만 써요.
+- `find-skills`는 `npx skills` 명령으로 새 스킬을 찾아 줘요. 찾은 스킬은 바로 설치하지 말고 이 저장소에 원본 그대로 넣는 방식으로 추가해요.
 - 프로젝트에 자체 디자인 규칙(AGENTS.md 등)이 있으면 그 규칙이 이 스킬들보다 먼저예요.
