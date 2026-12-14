@@ -554,23 +554,22 @@ class Rougher:
     def jp(self, p, scale=0.6):
         return (self.jx(p[0], scale), self.jy(p[1], scale))
 
+    def at_edge(self, p):
+        x0, y0, w, h = self.box
+        edge = self.edge()
+        return self.free and not (x0 + edge < p[0] < x0 + w - edge and y0 + edge < p[1] < y0 + h - edge)
+
+    def shortest(self):
+        return max(self.amp * 18, self.diag / 160, 1e-9)
+
     def steps(self, a, b):
         if self.whole:
             return 1
-        shortest = max(self.amp * 18, self.diag / 160, 1e-9)
-        return max(1, min(200, int(math.hypot(b[0] - a[0], b[1] - a[1]) / shortest)))
+        return max(1, min(200, int(math.hypot(b[0] - a[0], b[1] - a[1]) / self.shortest())))
 
     def wobble(self, pts, closed):
-        out = []
-        seq = pts + ([pts[0]] if closed else [])
-        for a, b in zip(seq, seq[1:]):
-            n = self.steps(a, b)
-            for k in range(n):
-                out.append(self.jp(lerp(a, b, k / n)))
-        if not closed:
-            out.append(self.jp(seq[-1]))
-        d = "M" + " L".join(self.pt(p) for p in out)
-        return d + ("Z" if closed else "")
+        segs = [("M", pts[0])] + [("L", p) for p in pts[1:]] + ([("Z",)] if closed else [])
+        return self.rough_segments(segs, False).replace(" Z", "Z")
 
     def to_path(self, el, d):
         if shape_animated(el):
@@ -696,28 +695,65 @@ class Rougher:
         if self.sheet.inherited(el, "fill") is None and all(flat(run) for run in runs):
             el.set("fill", "none")
 
-    def rough_segments(self, segs):
-        out = []
+    def on_curve(self, a, b, c):
+        ux, uy, vx, vy = b[0] - a[0], b[1] - a[1], c[0] - b[0], c[1] - b[1]
+        u, v = math.hypot(ux, uy), math.hypot(vx, vy)
+        if self.at_edge(b) or max(u, v) >= self.shortest():
+            return False
+        return min(u, v) < self.diag / (REF_DIAG * 10) or ux * vx + uy * vy > 0.9 * u * v
+
+    def eased(self, held, a, ja, b, jb):
+        if not held:
+            return []
+        pts, far = [a] + held + [b], [0.0]
+        for p, q in zip(pts, pts[1:]):
+            far.append(far[-1] + math.hypot(q[0] - p[0], q[1] - p[1]))
+        n = max(1, int(far[-1] / self.shortest()))
+        new, own = {0: ja, len(pts) - 1: jb}, [0]
+        for i in range(1, len(pts) - 1):
+            if len(own) < n and far[i] >= far[-1] * len(own) / n:
+                new[i] = self.jp(pts[i])
+                own.append(i)
+        own.append(len(pts) - 1)
+        for lo, hi in zip(own, own[1:]):
+            for i in range(lo + 1, hi):
+                t = (far[i] - far[lo]) / (far[hi] - far[lo] or 1.0)
+                was, now = lerp(pts[lo], pts[hi], t), lerp(new[lo], new[hi], t)
+                new[i] = (pts[i][0] + now[0] - was[0], pts[i][1] + now[1] - was[1])
+        return [new[i] for i in range(1, len(pts) - 1)]
+
+    def rough_segments(self, segs, rejoin=True):
+        out, held = [], []
         cur = start = (0.0, 0.0)
         jcur = jstart = cur
-        for s in segs:
+        for i, s in enumerate(segs):
             kind = s[0]
+            tip = held[-1] if held else cur
             if kind == "M":
                 cur = start = s[1]
                 jcur = jstart = self.jp(cur)
                 out.append("M" + self.pt(jcur))
             elif kind == "L":
-                self.straight(out, cur, s[1])
-                cur, jcur = s[1], jstart if s[1] == start else self.jp(s[1])
+                back = rejoin and s[1] == start
+                nxt = segs[i + 1] if i + 1 < len(segs) else ("M",)
+                ahead = nxt[1] if nxt[0] == "L" else start if nxt[0] == "Z" else None
+                if ahead is not None and not back and self.on_curve(tip, s[1], ahead):
+                    held.append(s[1])
+                    continue
+                self.straight(out, tip, s[1])
+                jend = jstart if back else self.jp(s[1])
+                out.extend("L" + self.pt(p) for p in self.eased(held, cur, jcur, s[1], jend))
+                cur, jcur, held = s[1], jend, []
                 out.append("L" + self.pt(jcur))
             elif kind == "C":
                 jend = jstart if s[3] == start else self.jp(s[3])
                 self.curve(out, (cur, s[1], s[2], s[3]), jcur, jend)
                 cur, jcur = s[3], jend
             else:
-                self.straight(out, cur, start)
+                self.straight(out, tip, start)
+                out.extend("L" + self.pt(p) for p in self.eased(held, cur, jcur, start, jstart))
                 out.append("Z")
-                cur, jcur = start, jstart
+                cur, jcur, held = start, jstart, []
         return " ".join(out)
 
     def ensure_filter(self):

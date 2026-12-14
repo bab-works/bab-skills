@@ -2,7 +2,7 @@
 
 The American dynamism look: the paperwork of a works, made into a poster. Cream grid paper, black and safety
 orange, one giant piece of type, a strip of squared mono capitals that reads like a job ticket, and one drawing made
-of bars. No picture. A poster. Read it whole before making one.
+of bars. No picture. Read it whole before making one.
 
 **Contents:** Goal · 1. The works, the job and the one fact · 2. The ground · 3. The giant type · 4. The name plate
 and the rows · 5. The one drawing · 6. Words · 7. Render, read the grid check, measure · A set · Never · Deliver
@@ -47,8 +47,8 @@ The sheet states one fact, and the fact is a state or a number:
 
 ```
 What is the news?
-├── a state the job has just reached (a keel laid, first power, a line running   → the STATE, in the two words the
-│   with nobody on the floor)                                                       works itself uses for it
+├── a state the job has just reached (a keel laid, first power, a line running   → the STATE, in the two to four
+│   with nobody on the floor)                                                       words the works itself uses for it
 ├── a number the works makes or holds (60 Hz, 1,184 parts a night, 740 ft)        → the NUMBER; what it measures goes
 │                                                                                   in the rows and the drawing
 └── neither yet ("a poster for our robotics company")                             → ask once what was built, started,
@@ -71,8 +71,9 @@ One ground a sheet. Put its class on `<print-canvas>` and its colour in the `gro
 | Safety orange | `orange`, `#f05a1a` | `<div class="grid">`: black graph lines at half a cell. Cut a `.pan` (a plain panel on cell lines) under every block of type; a line drawing may run on the graph lines themselves | the fact is a number meant to be read across a shop floor |
 | Olive-black | `dark`, `#1c1e18` | `<div class="weave">`, a dot weave; no `.scan` | the fact itself is about night or dark (a night shift, a blackout, first light). Never to look technical |
 
-- The sheet is 1080 x 1440: 24 x 32 cells of 45 px, with one cell of margin. For another proportion change the
-  rows, never the cell (30 rows is 4:5, 34 rows an A sheet); for print, `render --scale 4` gives 4320 px across.
+- The grid is 24 cells across, each a twenty-fourth of the sheet's width (45 px on the template's canvas), with one
+  cell of margin, and as many whole rows as the sheet's height holds. For another sheet change the rows, never the
+  cell; for print, `render --scale 4`.
 - Black is `#161513`, never `#000`. Orange is the only colour; olive and rust exist only on the dark sheet.
 - Why cream by default: shown without its name, the look was called "graph-paper industrial", and a critic who saw
   it beside X-ray hardware sheets said the two shared "one palette and one spec-sheet frame". The printed grid
@@ -90,6 +91,9 @@ What is the fact made of?
 │   longer the words, the shorter the capitals)             each as wide as the sheet's 22 cells, in drawn brackets
 ├── a number of 1 to 3 figures                           → NUMERALS: extended black figures (.xb), as wide as a
 │                                                           panel 20 to 22 cells across, centred in it
+├── a state too long for two bracketed lines: 3 or 4     → GROTESK LINES: the name plate's bold grotesk (.gk) set
+│   words, or two when one has 7 to 9 letters (Line         giant in upper and lower case, two lines flush left at
+│   Four Running; Reactor Critical)                         one size, each at most 9 letters and spaces
 └── a name or state of two words that needs lower case,  → SERIF LINE: a condensed serif (.np, add roboto-serif to
     8 to 12 letters (Lights Out)                            data-fonts), one line, 22 cells wide. The dark sheet's form
 ```
@@ -102,6 +106,10 @@ The fitter places type by its ink, in px (cells x 45):
   <span class="cn" data-bracket="close" data-solve="width" data-steps="75,87.5" data-pairs="14,1,-15">Laid</span>
 </div>
 <span class="fit xb" data-x="90" data-w="900" data-mid="765" data-cap="0">60</span>
+<div class="stack" id="g" data-x="45" data-y="225" data-w="990" data-gap="45">
+  <span class="gk" data-size="229" data-track="-0.045">Line Four</span>
+  <span class="gk" data-size="229" data-track="-0.045">Running</span>
+</div>
 <div class="stack" id="t" data-x="45" data-y="180" data-w="990"><span class="np" data-track="-0.012">Lights Out</span></div>
 ```
 
@@ -109,22 +117,33 @@ The fitter places type by its ink, in px (cells x 45):
   `data-size` makes the capitals a whole number of half-cells tall (the capitals of `.cn` are 0.688 of the size:
   425.1 gives 292.5 px, 6.5 cells, which four letters fill; with five or six, come down half a cell of capitals
   at a time until the first line's letters stand clear), so the last baseline lands on a line. NUMERALS: the panel
-  is on cell lines and
-  `data-mid` is its middle. SERIF LINE: its width decides its size, so move `data-y` until its baseline is on a
-  line. The render prints each (`check: grid: fitted ...`) and says how far to move. Why: a headline whose baseline
-  sat 10 px off the printed line was the first defect a critic measured.
+  is on cell lines and `data-mid` is its middle. GROTESK LINES: `data-y` is a cell line, the capitals are a whole
+  number of half-cells tall (those of `.gk` are 0.687 of the size: 229 gives 157.5 px, 3.5 cells) and `data-gap` is
+  one cell, two when the first line has a descender (g, j, p, q, y). SERIF LINE: its width decides its size, so
+  move `data-y` until its baseline is on a line. The render prints each (`check: grid: fitted ...`) and says how
+  far to move. Why: a headline whose baseline sat 10 px off the printed line was the first defect a critic measured.
 - **Lines share one size.** `data-size` on the stack sets every line to it and tracks each to fill the width. Why:
-  two lines in two sizes was named a near-defect; the brackets and capitals must match line to line.
+  two lines in two sizes was named a near-defect; the brackets and capitals must match line to line. GROTESK LINES
+  put the same `data-size` and `data-track="-0.045"` on each line instead, never on the stack, so both lines keep
+  one tracking and the right edge stays ragged. Why: tracked out to the margin, the shorter line opens holes
+  between its letters, as LAID did.
+- **GROTESK LINES take the largest size that fits:** capitals 3.5 cells or taller, in half-cell steps, the largest
+  at which the wider line's ink still ends inside the right margin. The render prints where it ends and flags a
+  line that runs into the margin. Nine letters and spaces fill a line at 3.5 cells; a longer word is said another
+  way in the works' own words. The block under the lines starts one cell below the last baseline, two when the
+  last line has a descender. Why: more of the posters this look was studied from set their giant type this way
+  than any other form, and it is the name plate's face enlarged, so the sheet keeps its two families. Under 3.5
+  cells the name plate's capitals are more than a quarter as tall as the giant type's.
 - **A narrower word is solved by its width, never by its spacing.** On the second line, `data-solve="width"
   data-steps="75,87.5"` keeps the first line's tracking and solves the font's width between those two steps. Why:
   tracked out to fill the line, LAID read "LAI D"; a whole step wider, its letters collided.
 - **Read the gaps at full size.** No two letters touch, and no gap in a word is more than about twice another.
   Pair kerning is off on `.cn`; open or close a pair by hand with `data-pairs` (px after each letter, summing to
   zero). Why: an L whose foot ran 15 px into its A was the last defect found on a sheet that ranked first.
-- **Nothing else comes near its size.** Two bracketed lines take 14 of the 32 rows, numerals a panel of about 11, a
-  serif line about 5 (there the drawing takes half the sheet). No other type on the sheet has capitals more than a
-  quarter as tall. The brackets are drawn as tall as the capitals (`data-bracket`), never typed: the font's own
-  bracket runs into the next line.
+- **Nothing else comes near its size.** Two bracketed lines take 14 rows, numerals a panel of about 11, grotesk
+  lines 8 to 11, a serif line about 5 (there the drawing takes half the sheet). No other type on the sheet has
+  capitals more than a quarter as tall. The brackets are drawn as tall as the capitals (`data-bracket`), never
+  typed: the font's own bracket runs into the next line.
 - **NUMERALS take one companion:** what the number does, in two or three words of mono capitals at 106 px, in a
   panel of their own above it (`.mo.say` lines in a `.stack`, each with `data-size="106" data-track="0.1"`). It
   never repeats the number: "Sixty hertz" over a giant 60 said it twice; "Cycle after cycle" said what the 60 does.
@@ -192,8 +211,8 @@ What does the fact measure?
   were a defect.
 - **Orange enters a drawing once, with a job,** at 2.5 cells or more: the blocks a hull rests on, the one window
   still lit. Why: a lit window drawn small was "a tiny orange square on orange stripes".
-- It runs margin to margin, 4 to 6 rows tall under bracketed capitals or numerals, and up to half the sheet under
-  a serif line.
+- It runs margin to margin, 4 to 6 rows tall under bracketed capitals or numerals, 5 to 7 under grotesk lines, and
+  up to half the sheet under a serif line.
 
 ### 6. Words
 
@@ -213,12 +232,12 @@ words-sets-checks.md, "Words", holds for every line. This look's own:
 node <kit>/print.mjs render <dir>          # the kit's lines, then this look's "grid" lines
 ```
 
-1. Fix every `PROBLEM grid` line: a block off the half-cell or inside the margin, giant type off a cell line, lines
-   of two sizes, two text edges that nearly meet, a tag wider than its name.
+1. Fix every `PROBLEM grid` line: a block off the half-cell or inside the margin, giant type off a cell line or in
+   the right margin, lines of two sizes, two text edges that nearly meet, a tag wider than its name.
 2. Walk words-sets-checks.md, "Render and check". In its three-second test on `out/piece-phone.png`, the answers
    are: the giant type, the works' name, what the drawing is.
 3. Measure, because a critic will: `node <kit>/print.mjs look <dir>/out/piece.png --box x,y,w,h` on each end of
-   the giant type (its ink on the margins, 90 and 2070 px in the 2x render) and on each gap between its letters.
+   the giant type (its ink on the margins, one cell in from each side) and on each gap between its letters.
 
 ## A set
 

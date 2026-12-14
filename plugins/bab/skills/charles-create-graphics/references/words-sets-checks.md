@@ -17,7 +17,7 @@ Whose piece is it?
 ├── Theirs: their event, shop, band, product, works, friend
 │        → Every fact is theirs. Use each one they gave (what, when, where, who, how much). Never invent a date, a
 │          venue, a price, a name or a figure. A slot with no fact stays empty; if the look cannot stand without one
-│          (its one number, a cover's issue line), ask for it once.
+│          (its one number), ask for it once.
 ├── A real subject they named: a festival that happened, a machine that exists, a pattern book, a place
 │        → Fetch its facts (its own site or record, its Wikipedia article and the sources that cites) into notes.md,
 │          each with where it came from. Never from memory. A figure goes on only when the primary record gives it
@@ -117,7 +117,8 @@ node <kit>/print.mjs render <dir>          # out/piece.png (2x), out/piece-phone
      an edge that misses a corner by a sliver, reads as a mistake;
    - no two letters touch that the face did not join, and no letter reads as another at phone size;
    - every figure against notes.md.
-4. The blind check. A fresh agent gets only `out/piece-phone.png` and this: "Name this poster's look in two or three
+4. tells.md: its four tells, then its blind check, among the swipe file's posters when there are 4 or more. Without
+   them, its blind check is this one. A fresh agent gets only `out/piece-phone.png` and this: "Name this poster's look in two or three
    words. What reads as cheap, generated, templated, or like some other look? Name its three weakest things." Fix
    what it names and repeat with a new agent until it names the look (its own name, or the plain words the look's
    Goal uses) and calls nothing generated or templated, twice running. Why its first answer matters: a sheet the
