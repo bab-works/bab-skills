@@ -42,17 +42,17 @@ Claude Code에서 쓰는 스킬 묶음이에요. 플러그인 하나(`bab`)로 �
 | 폴더 | 원본 (복사한 커밋) | 라이선스 |
 |---|---|---|
 | `frontend-design` | [anthropics/skills](https://github.com/anthropics/skills/tree/6e83444/skills/frontend-design) | Apache-2.0 |
-| `ui-ux-pro-max` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/9b553f6/.claude/skills/ui-ux-pro-max) (테스트 폴더 뺌) | MIT |
+| `ui-ux-pro-max` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/a1f412b/.claude/skills/ui-ux-pro-max) (테스트 폴더 뺌) | MIT |
 | `hallmark` | [Nutlope/hallmark](https://github.com/Nutlope/hallmark/tree/04977e1/skills/hallmark) | MIT |
-| `emil-design-eng` | [emilkowalski/skills](https://github.com/emilkowalski/skills/tree/f2a50de/skills/emil-design-eng) | MIT |
+| `emil-design-eng` | [emilkowalski/skills](https://github.com/emilkowalski/skills/tree/afa942f/skills/emil-design-eng) | MIT |
 | `web-design-guidelines` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills/tree/5a37a63/skills/web-design-guidelines) | MIT |
-| `unslop-anything` | [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything/tree/88363dd/skills/unslop-anything) | MIT |
-| `antialgorithm` | [mankidev/antialgorithm](https://github.com/mankidev/antialgorithm/tree/573a3f0) (SKILL.md, visuals.md, scripts만) | MIT |
+| `unslop-anything` | [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything/tree/e56ffb1/skills/unslop-anything) | MIT |
+| `antialgorithm` | [mankidev/antialgorithm](https://github.com/mankidev/antialgorithm/tree/8e00a8e) (SKILL.md, visuals.md, scripts만) | MIT |
 | `unslop-ui` | [felipebasurto/unslop-ui](https://github.com/felipebasurto/unslop-ui/tree/78cf65d/skills/unslop-ui) | MIT |
 | `gridlines` | [pritamux/gridlines](https://github.com/pritamux/gridlines/tree/ae39319/skills/gridlines) | MIT |
-| `charles-*` (9개) | [LemonFace0309/charles-skills](https://github.com/LemonFace0309/charles-skills/tree/83b5195/skills/design) design 묶음 전체 (evals 폴더 뺌) | MIT |
+| `charles-*` (9개) | [LemonFace0309/charles-skills](https://github.com/LemonFace0309/charles-skills/tree/bade52a/skills/design) design 묶음 전체 (evals 폴더 뺌) | MIT |
 | `taste-skill` (스킬 이름 `design-taste-frontend`) | [leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill/tree/952435f/skills/taste-skill) | MIT |
-| `ponytail` | [dietrichgebert/ponytail](https://github.com/dietrichgebert/ponytail/tree/ebd8654) (계정에 올려 쓰던 SKILL.md 그대로) | MIT |
+| `ponytail` | [dietrichgebert/ponytail](https://github.com/dietrichgebert/ponytail/tree/5cc6136) (계정에 올려 쓰던 SKILL.md 그대로) | MIT |
 | 보안 점검 9개 (`penetration-testing-with-strix`, `web-app-penetration-testing`, `api-security-testing`, `application-security-testing`, `owasp-top-10-testing`, `find-security-vulnerabilities-in-code`, `fix-security-vulnerabilities-with-strix`, `ci-security-scanning-with-strix`, `managed-pentesting-with-strix`) | [usestrix/strix](https://github.com/usestrix/strix/tree/8215c77/skills) skills 폴더 전체 | Apache-2.0 |
 | `find-skills` | [vercel-labs/skills](https://github.com/vercel-labs/skills/tree/71e158f/skills/find-skills) | MIT |
 
