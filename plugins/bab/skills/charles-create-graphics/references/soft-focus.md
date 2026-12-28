@@ -1,8 +1,20 @@
 # Soft focus
 
-The soft focus look: one real photograph of flowers, sky or a field, thrown so far out of focus that it becomes
-the sheet's colour, under a screen of small white squares and hairline contour lines, with a light grotesk set
-large. A poster. Read it whole before making one.
+The soft focus look: one photograph of nature thrown out of focus until it becomes the sheet's colour, with
+quiet type on it. It has two ways, and this page is the screened way: the photograph under a screen of
+small white squares and hairline contour lines, with a light grotesk set large. The bare way, with nothing over the
+photograph but film grain and one small white thing dead centre, in daylight or on a dark ground of warm light, is
+[soft-focus-bare.md](soft-focus-bare.md). Choose the way first, then read its page whole before making one.
+
+```
+Does the sheet carry a headline, or facts to act on (an open day, a release with its date and place)?
+├── Yes, or they ask for dots, contour lines or glass   → the screened way: this page
+└── No: a mark or one short line for a brand, a studio  → the bare way: soft-focus-bare.md, and nothing more of
+    or a product, nothing to act on; or they ask for a     this page
+    blurred photo with a small logo in the middle, a
+    photograph from a moving train, film grain, a dark
+    grainy gradient with a white mark in the middle
+```
 
 **Contents:** Goal · 1. The plain title, then the idea the texture acts out · 2. The photograph · 3. The ground ·
 4. Where the type goes · 5. Glass, only when the idea has one · 6. Type and words · 7. More than one sheet ·
@@ -24,11 +36,12 @@ grotesk. It is judged on a phone beside the best brand posters of this kind, and
 `<kit>` is the skill's `kit/` folder (`<kit>/README.md` lists every command and component). This look's own parts
 are in the skill's `style/soft-focus/` folder (`<style>` below): `ground.py` (the defocus, the dots, the lines and
 the grain, and the sheet of blurred candidates), `soft.css` (the type, the seat and veil under type, the milk
-glass), `soft.js` (the small marks) and `template/poster.html`. Finding and choosing the photograph is in
+glass), `soft.js` (the small marks) and `template/poster.html`. Making and choosing the photograph is in
 [soft-focus-pictures.md](soft-focus-pictures.md). Whose facts go on the sheet, the small-type floors, a set and the
 checks every render gets are in [words-sets-checks.md](words-sets-checks.md).
 
-The sheet is 1080 x 1440.
+Sizes in px on this page are CSS px on the template's canvas: on another sheet, scale them by the ratio of the
+widths.
 
 ## Steps
 
@@ -66,8 +79,9 @@ words", which is why the glass depends on the idea too (step 5).
 
 ### 2. The photograph
 
-Follow [soft-focus-pictures.md](soft-focus-pictures.md): one real photograph in colour, chosen on a sheet of blurred
-candidates, never on the sharp frames. It leaves that page as `pic/<name>.jpg` with its record in
+Follow [soft-focus-pictures.md](soft-focus-pictures.md): one photograph in colour, theirs or made sharp by the
+image model from that page's request (a found one is its fallback), chosen on a sheet of blurred candidates, never
+on the sharp frames. It leaves that page as `pic/<name>.png` (a found one `.jpg`) with its record in
 `pic/sources.json`, and with a `--box` that keeps each petal or cloud a tenth of the sheet or more.
 
 ### 3. The ground
@@ -80,9 +94,9 @@ python3 <style>/ground.py pic/<name>.jpg --out pic/ground.png --box x,y,w,h \
     --keep "x,y,w,h,soft;x,y,w,h,soft" --seed 7
 ```
 
-It writes the ground at 2160 x 2880 and `pic/ground-330.jpg`. Keep the command line in notes.md: it is how the
-ground is remade. Make it twice: once with no `--keep` to see where type can go (step 4), then with a keep box
-behind every block of type.
+It writes the ground at `--size`, the sheet at 2x (the template's canvas when left out), and `pic/ground-330.jpg`. Keep
+the command line in notes.md: it is how the ground is remade. Make it twice: once with no `--keep` to see where type can
+go (step 4), then with a keep box behind every block of type.
 
 | Part | Setting | Keep it within | It has gone wrong when |
 | --- | --- | --- | --- |
@@ -177,7 +191,7 @@ weather chart prints a plain H. A sheet does not need glass to be this look; it 
 
 One face, Geist (`data-fonts="geist"`), in ink `#26211d` or white. Never grey.
 
-| Part | Class | Size on the 1080 sheet | Weight | Set |
+| Part | Class | Size on the template's canvas | Weight | Set |
 | --- | --- | --- | --- | --- |
 | Headline | `.head` | 110 to 190 px | 330 to 350 in ink, 380 in white | sentence case, tracking -0.05 em, line height 0.97 to 1.04, three lines at most, no full stop |
 | Sub line | `.sub` | 46 px | 380 | one line or two, only if it adds a fact |
@@ -203,7 +217,7 @@ photograph's two colours, the lines' job and where they sit, and the glass (none
 ### 8. Render and check
 
 ```bash
-node <kit>/print.mjs render <dir>          # out/piece.png (2160 x 2880), out/piece-phone.png
+node <kit>/print.mjs render <dir>          # out/piece.png (at 2x), out/piece-phone.png
 ```
 
 Walk words-sets-checks.md's "Render and check", then this look's own:
@@ -224,7 +238,7 @@ Walk words-sets-checks.md's "Render and check", then this look's own:
 ## Never
 
 - **Never a gradient a computer made:** no ramp between two inks, no field of flat colour, no mesh. The ground is
-  one real photograph, and something in it can still be named.
+  one photograph, and something in it can still be named.
 - **Never a sharp photograph, two photographs on one sheet, or a photograph of a person.**
 - **Never the same dots and lines on every sheet.** Each sheet places them once, with a job.
 - **Never texture behind small type,** dots in a foot row, or lines through a white headline.
@@ -235,7 +249,8 @@ Walk words-sets-checks.md's "Render and check", then this look's own:
 - **Never paper, a fold, wear or ink texture, and never a finish.** The surface is the photograph's own grain.
   Why: this look is light, not print; paper under it reads as a faded photograph.
 - **Never sparkles, glows, neon, emoji or 3D blobs.**
-- **Never a generated photograph.** Free ones exist for every flower and sky (pictures page).
+- **Never a photograph the model blurred, haloed or grained itself.** It makes the photograph sharp, and
+  `ground.py` does the rest (pictures page, "Who makes what").
 
 ## Deliver
 
