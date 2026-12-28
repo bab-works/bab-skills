@@ -1,15 +1,15 @@
 # Japanese Swiss
 
-The Japanese Swiss look: bone paper, black ink and one red sun behind a real monochrome photograph or ink
-painting, as a poster, a tutorial poster in steps or a stamp pair. Read it whole before making one.
+The Japanese Swiss look: bone paper, black ink and one red sun behind a monochrome photograph or ink painting.
+Read it whole before making one.
 
-**Contents:** Goal · 1. Find what the sun stands for · 2. Find the picture · 3. Prepare it · 4. Place the sun, then
-the type · 5. Words and the Japanese · 6. Colour and ink · 7. A tutorial poster in steps (`--format poster-step`, 642
-x 856) · 8. Render and check · Never · Deliver
+**Contents:** Goal · 1. Find what the sun stands for · 2. Make or find the picture · 3. Prepare it · 4. Place the
+sun, then the type · 5. Words and the Japanese · 6. Colour and ink · 7. A tutorial poster in steps (`--format
+poster-step`) · 8. Render and check · Never · Deliver
 
 ## Goal
 
-A piece that looks like a 1960s Japanese poster printed today: one red disc, a real photograph or ink painting in
+A piece that looks like a 1960s Japanese poster printed today: one red disc, a photograph or ink painting in
 black, bone paper, Japanese set top to bottom, and a few true facts in small type. The sun is the one idea, so it
 must mean something about the subject: the hour it rises there, the season the work is shown, the place it reaches
 first. Every word is a fact a stranger can check, and every line of Japanese is checked for meaning, reading and
@@ -19,7 +19,7 @@ setting before it goes on.
 folder. This look's parts are in `<skill>/style/japanese-swiss/`:
 `japanese-swiss.js` and `.css` (the sun, the sky cut, the colour filter, the tone curve, the inks, `data-until` for
 steps) and `tools/*.py` (tones, skyline, seams, strokes). For a stamp, the object's numbers are in
-[stamp.md](stamp.md). Finding and preparing pictures is in
+[stamp.md](stamp.md). Making or finding the picture, and preparing it, is in
 [japanese-swiss-pictures.md](japanese-swiss-pictures.md).
 
 Start every piece the same way:
@@ -52,7 +52,7 @@ national news page). Why: a red disc with no reason is the flag on a postcard. T
 behind Fuji "the most worn image of Japan there is", and both still ranked it first, because the timeline under it
 proved the year's first light reaches the summit at 06:42, four minutes before the coast.
 
-### 2. Find the picture
+### 2. Make or find the picture
 
 Follow [japanese-swiss-pictures.md](japanese-swiss-pictures.md). Choose with this test, in order:
 
@@ -61,10 +61,10 @@ Follow [japanese-swiss-pictures.md](japanese-swiss-pictures.md). Choose with thi
 2. **Darks that reach near-black and lights that can become paper:** snow, cloud, mist, a white wall. A hazy
    picture with neither prints grey all over.
 3. **Sharp at the size it will print:** twice the shown width in source pixels, counted on the part you crop. If
-   it cannot fill 40% of a 1214 x 2048 sheet's height that sharply (a small old print), use the 1080 x 1440 sheet
+   it cannot fill 40% of the sheet's height that sharply (a small old print), use a smaller canvas of the same shape
    or choose another picture: a band of empty paper above a small picture was the price of keeping it sharp.
-4. **A clean record:** public domain or CC0, maker and date named. Never generate the picture: this look's value is
-   that the mountain, the pines or the street are real.
+4. **A clean record:** a found picture in the public domain or CC0, maker and date named; a generated one recorded
+   as generated, with no maker or record on the piece (japanese-swiss-pictures.md, "On the piece").
 
 ### 3. Prepare it
 
@@ -111,7 +111,7 @@ What is the picture?
 
 The picture decides where everything goes. Render after each move.
 
-**Poster** (1214 x 2048, 3:4, or the tutorial 642 x 856):
+**Poster:**
 
 1. The picture runs edge to edge (its subject 1.1 to 1.7 times the sheet's width, so it leaves both sides) across
    the lower 40 to 60% of the sheet, and its high point (summit, crown, roof) sits between 30% and 45% of the width
@@ -135,7 +135,7 @@ The picture decides where everything goes. Render after each move.
 7. The facts with numbers become a graphic on the picture's darkest band, in paper-coloured type: a timeline, a
    scale, a height bar, drawn to the data at one scale chosen so the span fills the measure between the margins
    (12 minutes across 578 px gave 44 px a minute), with the one red repeated as a dot on the subject's own value.
-   Labels 2.6% of the width, lines 1.5 px, the dot 2.2% (17 px, 1.5 px and 14 px on a 642 px sheet); every tick
+   Labels 2.6% of the width, lines 1.5 px, the dot 2.2%; every tick
    label centred on its tick (inset the axis so the first and last stay inside the margins); the graphic's lowest
    line as far from the bottom edge as the side margins. If that band is not dark (a white wake, a beach), darken
    it with a multiplied gradient (the sky tone recipe in step 3, its stops reversed) until the type reads on it.
@@ -156,7 +156,7 @@ How many pictures?
 │         the Japanese title down the free side
 └── two halves of one thing (the two screens of a pair, dawn and dusk, two sides of a valley)
           → a se-tenant pair on black (cols="2", 80% of the canvas width), each cell in its picture's own shape:
-            slit cells about 0.39 wide to 1 tall for screen panels, the 904 x 670 pair (cells 0.67 to 1) for
+            slit cells about 0.39 wide to 1 tall for screen panels, stamp.md's pair (cells 0.67 to 1) for
             hanging scrolls; never cut a scroll's sides to fit a slit,
             ONE sun across the gutter so the perforations cut it, the Japanese columns on a diagonal (one stamp's
             at the top, the other's at the bottom), the English title split across the gutter so the pair reads
@@ -179,15 +179,17 @@ How many pictures?
 - Every stamp carries: the title (the work's name or the fact, 1 to 4 words), the Japanese title down the free
   side, a value taken from the record (a panel's number, the year's last two digits), two or three lines of record
   (medium, size, date) in capitals of 12 px or more, and the imprint line in the bottom margin (maker · collection ·
-  accession number). Why: a judge ranked a pair first and still said "no denomination... not yet a stamp", and its
-  11 px capitals "vanish on a phone". The sun stays inside the picture or leaves it by 15% of its diameter or more.
+  accession number). A generated picture has no record: its value, lines and imprint come from the subject's facts
+  (japanese-swiss-pictures.md, "On the piece"). Why: a judge ranked a pair first and still said "no
+  denomination... not yet a stamp", and its 11 px capitals "vanish on a phone". The sun stays inside the picture or
+  leaves it by 15% of its diameter or more.
 
 ### 5. Words and the Japanese
 
 - Every English word is a fact from step 1: the title (what the sun stands for, 1 to 4 words), the date, the
-  coordinates of the point the crosshair marks (decimal degrees, 4 places), the numbers on the graphic, the
-  picture's maker and date. 15 to 40 words on a poster plus one line naming the source of the numbers, 20 to 45 on
-  a stamp pair.
+  coordinates of the point the crosshair marks (decimal degrees, 4 places), the numbers on the graphic, a found
+  picture's maker and date (a generated one has neither: japanese-swiss-pictures.md, "On the piece"). 15 to 40
+  words on a poster plus one line naming the source of the numbers, 20 to 45 on a stamp pair.
 - Japanese is never a translated slogan. Use only what Japanese text really says about this subject: its name
   (初日の出, 松林図屏風), a place (富士山頂), a time (午前六時四十二分), a maker (長谷川等伯筆), a label
   (右隻　第四扇). Take it from a Japanese source: a museum record, a Japanese news page, the work's own title.
@@ -211,10 +213,10 @@ How many pictures?
 - Never a red seal (hanko) as decoration. Why: a seal with no owner is the souvenir-shop sign for "Japan". Use one
   only when it is the real seal of the work's maker, reproduced from the source.
 
-### 7. A tutorial poster in steps (`--format poster-step`, 642 x 856)
+### 7. A tutorial poster in steps (`--format poster-step`)
 
 Build the final first, then mark what arrives at each step. This order passed two blind step tests (each state
-preferred to the one before, at 642 and at 300 px):
+preferred to the one before, at full size and at 300 px):
 
 | Step | The one move | How it is marked |
 | --- | --- | --- |
@@ -231,20 +233,20 @@ becomes a print, and judges preferred it even though its red is darker.
 
 ### 8. Render and check
 
-`node <kit>/print.mjs render <dir>` (`--steps` for a tutorial; `--scale 4` for a print, which holds a 1214 px wide
-sheet sharp to about 41 cm wide at 300 dpi). Fix every `PROBLEM` except the ones this look expects on an ink
-painting: a whole panel's art meets its own edge (the lines saying a frame's edge clips the art with 0 px hidden,
-the art runs off the picture's own edge, or the art comes within a few px of an edge), a misty panel covers under
-40%, and the strokes layer (`*-strokes.png`) is read as a second picture. Then, at full size, walk the sky cut, the sun's rim, every frame edge and every line of type; open `out/piece-phone.png` and name
-the one peak (the sun on the high point). Then the blind check:
-`node <kit>/print.mjs check <dir>/out/piece.png --route japanese-swiss` (for a poster add
-`--refs brutalism-03,brutalism-02,brutalism-08,brutalism-10`). A fresh agent ranks the lettered images without
-knowing which is yours; fix what it names and repeat with a new agent until yours is not last and not called
-generated or templated twice running.
+`node <kit>/print.mjs render <dir>` (`--steps` for a tutorial; `--scale 4` for a print). Fix every `PROBLEM` except
+the ones this look expects on an ink painting: a whole panel's art meets its own edge (the lines saying a frame's edge
+clips the art with 0 px hidden, the art runs off the picture's own edge, or the art comes within a few px of an edge), a
+misty panel covers under 40%, and the strokes layer (`*-strokes.png`) is read as a second picture. Then, at full size,
+walk the sky cut, the sun's rim, every frame edge and every line of type; open `out/piece-phone.png` and name the one
+peak (the sun on the high point). Then the blind check: `node <kit>/print.mjs check <dir>/out/piece.png --route
+japanese-swiss` (for a poster add `--refs brutalism-03,brutalism-02,brutalism-08,brutalism-10`). A fresh agent ranks the
+lettered images without knowing which is yours; fix what it names and repeat with a new agent until yours is not last
+and not called generated or templated twice running.
 
 ## Never
 
-- **Never generate the picture,** and never put words inside a picture.
+- **Never put words inside a picture,** and never pass a generated one off as found: no maker, collection or record
+  for it on the piece (japanese-swiss-pictures.md, "On the piece").
 - **Never invent Japanese** or set a line no native writer would write. If you cannot source the Japanese name of
   something, leave its Japanese off.
 - **Never stack the clichés:** sun + Fuji + seal + cherry blossom + a brush font. One sun, one picture, plain type.
@@ -254,5 +256,5 @@ generated or templated twice running.
 ## Deliver
 
 The piece (`out/piece.png`, `out/piece-phone.png`; a tutorial's `out/piece-step-0.png` to `-6.png`), the idea in one
-line, the Japanese check table, the credit and licence of each picture on the piece (from `pic/sources.json`), the
-source of every fact, and the last blind check's ranking.
+line, the Japanese check table, the credit and licence of each found picture on the piece, or that it is generated
+(from `pic/sources.json`), the source of every fact, and the last blind check's ranking.
